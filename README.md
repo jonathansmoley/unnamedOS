@@ -7,9 +7,9 @@ To start, devs will jump through stages in the phil-opp/blog_os guideline:
   * [x] basic Rust binary
   * [x] minimal Rust kernel
   * [x] printing text
-  * [ ] testing
+  * [x] testing
 * Interrupts
-  * [ ] CPU Exceptions
+  * [x] CPU Exceptions
   * [ ] Double Faults
   * [ ] Hardware Interrupts
 * Memory Management

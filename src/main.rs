@@ -30,12 +30,19 @@ use unnamedOS::println;
 pub extern "C" fn _start() -> ! {
     println!("Hello World{}", "!");
 
+    unnamedOS::init();
+
+    // invoke a breakpoint exception
+    x86_64::instructions::interrupts::int3();
+
     #[cfg(test)]
     test_main();
 
+    println!("didn't crash!");
     loop {}
 }
 
+// called on panic
 #[cfg(not(test))]
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
@@ -47,4 +54,9 @@ fn panic(info: &PanicInfo) -> ! {
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
     unnamedOS::test_panic_handler(info)
+}
+
+#[test_case]
+fn trivial_assertion() {
+    assert_eq!(1, 1);
 }
