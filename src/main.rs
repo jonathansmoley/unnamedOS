@@ -32,13 +32,15 @@ pub extern "C" fn _start() -> ! {
 
     unnamedOS::init();
 
-    // invoke a breakpoint exception
-    x86_64::instructions::interrupts::int3();
+    // trigger a page fault
+    unsafe {
+        *(0xdeadbeef as *mut u8) = 42;
+    }
 
     #[cfg(test)]
     test_main();
 
-    println!("didn't crash!");
+    println!("It didn't crash!");
     loop {}
 }
 
